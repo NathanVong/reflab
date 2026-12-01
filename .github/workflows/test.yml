@@ -11,3 +11,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Verify the downloadable workbook is up to date
+        run: |
+          node scripts/offline.mjs
+          git diff --exit-code -- RefLab.html

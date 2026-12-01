@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f5ef" />
+    <title>RefLab · Git 分支練習場</title>
+    <style>:root {
+  --ink: #222923;
+  --paper: #f7f7f1;
+  --line: #d5d8ce;
+  --accent: #bd4624;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: Inter, system-ui, "Noto Sans CJK TC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #df792f;
+  outline-offset: 3px;
+}
+header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 max(5vw, calc((100vw - 1140px) / 2));
+}
+header span,
+.kicker,
+#tag,
+.graphbar b,
+.caption,
+em,
+small {
+  font-family: var(--mono);
+}
+header span,
+.kicker,
+#tag,
+.graphbar b {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+header button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  font-size: 13px;
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1.4px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.brand b {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #e8efab;
+  width: 31px;
+  height: 31px;
+}
+main {
+  max-width: 1140px;
+  margin: auto;
+  width: 90%;
+  padding: 48px 0 60px;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+.kicker {
+  color: #566056;
+}
+i {
+  display: inline-block;
+}
+.kicker i,
+.graphbar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bcdb77;
+  margin-right: 6px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  letter-spacing: -3px;
+  line-height: 1.2;
+  margin: 10px 0;
+}
+h1 span {
+  color: var(--accent);
+}
+p {
+  line-height: 1.65;
+}
+.intro p,
+#scenario {
+  color: #545d54;
+  margin: 5px 0;
+}
+.progress {
+  width: 155px;
+  font-size: 13px;
+}
+.progress div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.progress strong {
+  font-family: var(--mono);
+}
+#meter {
+  display: flex;
+  gap: 3px;
+  margin-top: 9px;
+}
+#meter i {
+  height: 5px;
+  flex: 1;
+  background: var(--line);
+}
+#meter .full {
+  background: var(--accent);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  gap: 34px;
+  border-top: 1px solid #aeb3a8;
+  padding-top: 24px;
+}
+aside h2,
+legend {
+  font-size: 16px;
+  font-weight: 700;
+}
+aside h2 {
+  margin: 4px 12px 16px;
+}
+nav {
+  display: grid;
+  gap: 5px;
+}
+nav button {
+  border: 1px solid transparent;
+  text-align: left;
+  background: transparent;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-radius: 5px;
+  font-weight: 650;
+}
+nav button[aria-current="step"] {
+  background: #e8ecd9;
+  border-color: #c6ceaf;
+}
+nav button:hover {
+  background: #ecede4;
+}
+small {
+  font-weight: 400;
+  color: #61675c;
+}
+em {
+  display: block;
+  font-size: 11px;
+  color: #626a5d;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 2px;
+}
+nav b {
+  margin-left: auto;
+}
+.exercise {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 24px;
+}
+.section-title h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+  margin: 4px 0;
+}
+#tag {
+  color: var(--accent);
+}
+.command {
+  font: 15px var(--mono);
+  padding: 12px 0 16px;
+}
+.command span {
+  color: var(--accent);
+}
+.graph {
+  background: #202b27;
+  color: #e4ebde;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.graphbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-bottom: 1px solid #3e4a43;
+}
+.graphbar button {
+  border: 0;
+  background: transparent;
+  color: #cbd1c9;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.graphbar button[aria-pressed="true"] {
+  background: #425046;
+  border-radius: 4px;
+  color: white;
+}
+.graphbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#drawing {
+  background-image: radial-gradient(#546055 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 173px;
+}
+svg path {
+  stroke: #9eafa0;
+  stroke-width: 3;
+  fill: none;
+}
+svg circle {
+  fill: #233028;
+  stroke: #e2edbd;
+  stroke-width: 3;
+}
+svg .current circle {
+  fill: #ff9a6e;
+  stroke: #ff9a6e;
+}
+svg text {
+  fill: #e3e9db;
+  text-anchor: middle;
+  font: 13px var(--mono);
+}
+svg .ref {
+  fill: #e2edbd;
+  font-weight: 700;
+}
+svg .current .ref {
+  fill: #ffb491;
+}
+.caption {
+  display: flex;
+  gap: 18px;
+  padding: 9px 15px;
+  color: #d6ded0;
+  font-size: 11px;
+  border-top: 1px solid #3e4a43;
+}
+.headkey {
+  color: #ffb491;
+}
+fieldset {
+  padding: 0;
+  margin: 20px 0 14px;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+#options {
+  display: grid;
+  gap: 6px;
+}
+label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+input {
+  accent-color: var(--accent);
+}
+label:has(:checked) {
+  border-color: var(--accent);
+  background: #fbf1e8;
+}
+.action {
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.correct,
+.retry {
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  background: #eaf0da;
+  border-left: 3px solid #69813c;
+  line-height: 1.6;
+}
+.retry {
+  background: #fbf1e8;
+  border-color: var(--accent);
+}
+dialog {
+  max-width: min(440px, 90vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #18241cb0;
+}
+@media (max-width: 760px) {
+  main {
+    padding-top: 26px;
+  }
+  .intro {
+    display: block;
+    margin-bottom: 22px;
+  }
+  .progress {
+    margin-top: 16px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 15px;
+  }
+  nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  nav button {
+    flex-shrink: 0;
+  }
+  aside h2,
+  nav em,
+  nav b,
+  header span {
+    display: none;
+  }
+  .exercise {
+    padding: 16px;
+  }
+  .caption {
+    gap: 10px;
+  }
+  .graphbar b {
+    font-size: 10px;
+  }
+  .graphbar {
+    padding: 9px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+}
+header #help {
+  margin-left: 0;
+}
+header #language {
+  margin-left: auto;
+}
+.lesson-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#share {
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 9px;
+}
+#share-result {
+  font-size: 12px;
+  color: #515c4a;
+}
+#share-result input {
+  width: 100%;
+}
+.caption {
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  header {
+    gap: 8px;
+  }
+  .exercise {
+    padding: 12px;
+  }
+  .graphbar {
+    gap: 4px;
+  }
+}
+.workspace > aside,
+.exercise {
+  min-width: 0;
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><b aria-hidden="true">⑂</b> RefLab</div>
+      <span>GIT PRACTICE LAB</span
+      ><button id="language" lang="en">English</button
+      ><button id="help">圖例說明 ↗</button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="kicker"><i></i> INTERACTIVE WORKBOOK</div>
+          <h1>Git 分支練習場<span>.</span></h1>
+          <p>讀懂提交歷史，預測下一個 Git 指令會改變什麼。</p>
+        </div>
+        <div class="progress">
+          <div>
+            <span id="progress-title">練習進度</span>
+            <strong id="count"></strong>
+          </div>
+          <div id="meter"></div>
+        </div>
+      </div>
+      <div class="workspace">
+        <aside>
+          <h2>練習目錄</h2>
+          <nav aria-label="練習目錄"></nav>
+        </aside>
+        <section class="exercise">
+          <div class="section-title">
+            <div class="lesson-tools">
+              <span id="tag"></span><button id="share">分享此題</button>
+            </div>
+            <div id="share-result" role="status"></div>
+            <h2 id="title"></h2>
+          </div>
+          <p id="scenario"></p>
+          <div class="command"><span>$</span> <code id="cmd"></code></div>
+          <div class="graph">
+            <div class="graphbar">
+              <b><i></i> COMMIT GRAPH</b>
+              <div role="group" aria-label="圖表狀態">
+                <button id="before">執行前</button
+                ><button id="after">執行後</button>
+              </div>
+            </div>
+            <div id="drawing"></div>
+            <div class="caption">
+              <span>○ 提交</span><span>━ 父子關係</span
+              ><span class="headkey">● HEAD 所在位置</span>
+            </div>
+          </div>
+          <form>
+            <fieldset>
+              <legend>執行後會發生什麼事？</legend>
+              <div id="options"></div>
+            </fieldset>
+            <button class="action" id="submit">驗證預測 →</button>
+          </form>
+          <div id="feedback" role="status"></div>
+          <button id="next" class="action" hidden></button>
+        </section>
+      </div>
+    </main>
+    <dialog>
+      <h2>怎樣閱讀提交圖</h2>
+      <p>
+        C0、C1
+        等是這個練習使用的提交代號。沿連線往左可以找到父提交；上下兩條線表示歷史分岔。
+      </p>
+      <p>
+        分支名稱標在它指向的提交旁。橘色節點顯示 HEAD
+        所在的提交。作答後可切換「執行前」和「執行後」比較。
+      </p>
+      <form method="dialog"><button class="action">知道了</button></form>
+    </dialog>
+    <script type="module">// Each exercise starts with a fresh copy of its fixture. Parents are oldest-edge first.
+const fixtures = [
+  {
+    title: "建立分支",
+    en: "Create a branch",
+    tag: "BRANCH",
+    scenario: "你想開發搜尋功能，先在目前的提交建立一個分支。",
+    command: "git branch search",
+    commits: [[], [0], [1]],
+    refs: { main: 2 },
+    head: "main",
+    options: [
+      "新增 search，HEAD 留在 main",
+      "新增 search，HEAD 切到 search",
+      "新增一筆提交",
+    ],
+    answer: 0,
+    why: "git branch 建立指向目前提交的名稱。HEAD 仍指向 main，直到你切換分支。",
+  },
+  {
+    title: "切換工作分支",
+    en: "Switch branches",
+    tag: "SWITCH",
+    scenario: "隊友在 docs 上補了一版文件。你要切過去接手。",
+    command: "git switch docs",
+    commits: [[], [0], [1], [1]],
+    refs: { main: 2, docs: 3 },
+    head: "main",
+    options: [
+      "main 移到 docs 的位置",
+      "docs 合併到 main",
+      "HEAD 切到 docs，兩個分支的位置不變",
+    ],
+    answer: 2,
+    why: "git switch 改變目前分支。兩個分支各自記住的提交都保留原位。",
+  },
+  {
+    title: "快轉合併",
+    en: "Fast-forward merge",
+    tag: "MERGE",
+    scenario: "修正已經完成。main 仍指向修正分支的祖先，你準備把修正納入主線。",
+    command: "git merge --ff-only fix",
+    commits: [[], [0], [1], [1]],
+    refs: { main: 1, review: 2, fix: 3 },
+    head: "main",
+    options: [
+      "建立一筆雙親合併提交",
+      "main 前進到 fix，提交數不變",
+      "fix 回到 main 的位置",
+    ],
+    answer: 1,
+    why: "main 到 fix 之間有一條向前的路徑。Git 可以直接移動 main，沿用既有的提交。",
+  },
+  {
+    title: "辨認分岔",
+    en: "Spot a divergence",
+    tag: "MERGE",
+    scenario: "同一個 fix、同一條指令。這次 main 指向 C2，還能快轉嗎？",
+    command: "git merge --ff-only fix",
+    commits: [[], [0], [1], [1]],
+    refs: { main: 2, review: 2, fix: 3 },
+    head: "main",
+    options: [
+      "自動建立合併提交",
+      "main 前進到 fix",
+      "Git 拒絕合併，分支位置不變",
+    ],
+    answer: 2,
+    why: "main 的最新提交不在 fix 的祖先鏈上。使用 --ff-only 時，Git 會中止這次合併。",
+  },
+  {
+    title: "保留合併節點",
+    en: "Keep a merge commit",
+    tag: "MERGE",
+    scenario: "你想在歷史圖上保留 feature 併入主線的時間點，即使可以快轉。",
+    command: "git merge --no-ff feature",
+    commits: [[], [0], [1]],
+    refs: { main: 1, feature: 2 },
+    head: "main",
+    options: [
+      "main 指向一筆新的雙親提交",
+      "feature 指向一筆新的雙親提交",
+      "兩個分支都移到同一筆既有提交",
+    ],
+    answer: 0,
+    why: "新提交的第一個父提交是原本的 main，第二個是 feature。Git 把目前分支 main 指向新提交。",
+  },
+  {
+    title: "查看舊版本",
+    en: "Detach HEAD",
+    tag: "HEAD",
+    scenario: "你想暫時查看上一版，同時保留 main 的位置。",
+    command: "git switch --detach HEAD~1",
+    commits: [[], [0], [1]],
+    refs: { main: 2 },
+    head: "main",
+    options: ["main 後退一筆", "HEAD 直接指向上一筆提交", "刪除最新提交"],
+    answer: 1,
+    why: "在 detached HEAD 狀態，HEAD 直接記錄提交。main 仍指向原來的最新版本。",
+  },
+];
+
+function resolve(lesson) {
+  const { commits, refs, head } = structuredClone(lesson);
+  const state = { commits, refs, head, rejected: false };
+  const [, verb, ...args] = lesson.command.split(" ");
+  const tip = refs[head];
+  if (verb === "branch") refs[args[0]] = tip;
+  else if (verb === "switch")
+    state.head = args[0] === "--detach" ? commits[tip][0] : args[0];
+  else if (verb === "merge") {
+    const target = refs[args[1]];
+    if (args[0] === "--ff-only") {
+      const ancestors = new Set([target]);
+      for (const id of ancestors)
+        for (const parent of commits[id]) ancestors.add(parent);
+      if (ancestors.has(tip)) refs[head] = target;
+      else state.rejected = true;
+    } else if (args[0] === "--no-ff") {
+      refs[head] = commits.length;
+      commits.push([tip, target]);
+    }
+  }
+  return state;
+}
+
+// Options follow the same order as the Traditional Chinese cards.
+const english = [
+  {
+    scenario:
+      "You are about to work on search. Give the current commit a new branch name.",
+    options: [
+      "Create search and stay on main",
+      "Create search and switch to it",
+      "Create a new commit",
+    ],
+    why: "git branch creates a name pointing at the current commit. HEAD stays on main until you switch.",
+  },
+  {
+    scenario:
+      "A teammate updated the docs branch. Switch to it to pick up their work.",
+    options: [
+      "Move main to docs",
+      "Merge docs into main",
+      "Switch HEAD to docs and keep both branch tips in place",
+    ],
+    why: "git switch changes the current branch. Both names still point at their original commits.",
+  },
+  {
+    scenario: "The fix is ready. Can main take it with a fast-forward merge?",
+    options: [
+      "Create a two-parent commit",
+      "Move main to fix without creating a commit",
+      "Move fix back to main",
+    ],
+    why: "main points at an ancestor of fix. Moving main forward to fix keeps the existing history intact.",
+  },
+  {
+    scenario:
+      "Same fix, same command. This time main points at C2. Will a fast-forward still work?",
+    options: [
+      "Automatically create a merge commit",
+      "Move main to fix",
+      "Reject the merge and leave both tips in place",
+    ],
+    why: "C2 is outside the ancestry of fix. Git refuses the merge because --ff-only requires a fast-forward.",
+  },
+  {
+    scenario:
+      "You want the history to record when feature joined main, even though a fast-forward is possible.",
+    options: [
+      "Point main at a new two-parent commit",
+      "Point feature at a new two-parent commit",
+      "Move both names to the same existing commit",
+    ],
+    why: "Git adds a commit whose first parent is the old main and whose second parent is feature. The current branch, main, advances.",
+  },
+  {
+    scenario:
+      "Inspect the previous version while keeping the tip of main in place.",
+    options: [
+      "Move main back one commit",
+      "Point HEAD directly at the previous commit",
+      "Delete the newest commit",
+    ],
+    why: "In detached HEAD state, HEAD identifies a commit directly. main still points at its original tip.",
+  },
+];
+
+const interfaceText = {
+  "#help": "Graph guide ↗",
+  h1: "Git branch lab.",
+  ".intro p": "Read the history. Predict what one Git command will change.",
+  "#progress-title": "Your progress",
+  "aside h2": "Exercises",
+  "#before": "Before",
+  "#after": "After",
+  ".caption span:first-child": "○ Commit",
+  ".caption span:nth-child(2)": "━ Parent edge",
+  ".headkey": "● HEAD location",
+  legend: "What happens when you run this?",
+  "#submit": "Check prediction →",
+  "dialog h2": "Reading the graph",
+  "dialog p:first-of-type":
+    "C0, C1 and so on are local commit labels. Follow a line to the left to find a parent. Separate lanes show a fork in the history.",
+  "dialog p:last-of-type":
+    "Branch labels sit above their commit. The orange node marks HEAD. After answering, switch between Before and After to compare.",
+  "dialog button": "Got it",
+  "#share": "Share exercise",
+  "#language": "繁體中文",
+};
+
+
+const $ = (id) => document.getElementById(id);
+const url = new URL(location.href);
+const en = url.searchParams.get("lang") === "en";
+const t = (zh, eng) => (en ? eng : zh);
+const lessons = fixtures.map((l, i) =>
+  en ? { ...l, ...english[i], title: l.en } : l,
+);
+if (en) {
+  document.documentElement.lang = "en";
+  document.title = "RefLab · Git branch lab";
+  for (const [selector, value] of Object.entries(interfaceText)) {
+    document.querySelector(selector).textContent = value;
+  }
+  document.querySelector("nav").setAttribute("aria-label", "Exercises");
+  document
+    .querySelector("[role=group]")
+    .setAttribute("aria-label", "Graph state");
+  $("language").lang = "zh-Hant";
+}
+function linkFor(n) {
+  const link = new URL(location.href);
+  link.searchParams.set("lab", String(n + 1));
+  return link;
+}
+$("language").onclick = () => {
+  const target = linkFor(index);
+  target.searchParams.set("lang", en ? "zh-Hant" : "en");
+  location.assign(target);
+};
+$("share").onclick = async () => {
+  const link = linkFor(index).href;
+  try {
+    await navigator.clipboard.writeText(link);
+    $("share-result").textContent = t("已複製此題連結", "Exercise link copied");
+  } catch {
+    const input = document.createElement("input");
+    input.value = link;
+    input.readOnly = true;
+    input.setAttribute("aria-label", t("複製此題連結", "Copy exercise URL"));
+    $("share-result").replaceChildren(input);
+    input.select();
+  }
+};
+const key = "reflab.v1.mastered";
+let done = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(saved))
+    done = new Set(saved.filter((n) => Number.isInteger(n) && lessons[n]));
+} catch {
+  /* Practice also works without browser storage. */
+}
+let index = 0;
+let attempted = false;
+const nav = document.querySelector("nav");
+function draw(after) {
+  const lesson = lessons[index];
+  const { commits, refs, head } = after ? resolve(lesson) : lesson;
+  const active = typeof head === "string" ? refs[head] : head;
+  const points = commits.map((parents, id) => {
+    const split =
+      parents.length === 1 &&
+      commits.slice(0, id).some((ps) => ps.includes(parents[0]));
+    return {
+      x: 48 + id * 113,
+      y: split || commits.some((ps) => ps[1] === id) ? 125 : 76,
+    };
+  });
+  const edges = commits.flatMap((ps, i) =>
+    ps.map((p) => {
+      const a = points[p],
+        b = points[i];
+      return (
+        '<path d="M' +
+        a.x +
+        " " +
+        a.y +
+        " C" +
+        (a.x + 58) +
+        " " +
+        a.y +
+        " " +
+        (b.x - 58) +
+        " " +
+        b.y +
+        " " +
+        b.x +
+        " " +
+        b.y +
+        '"/>'
+      );
+    }),
+  );
+  const nodes = points.map(({ x, y }, i) => {
+    const names = Object.keys(refs).filter((k) => refs[k] === i);
+    if (i === active) names.unshift("HEAD");
+    const label = names.join(" · ");
+    return (
+      '<g transform="translate(' +
+      x +
+      " " +
+      y +
+      ')" class="' +
+      (i === active ? "current" : "") +
+      '"><circle r="9"/><text y="31">C' +
+      i +
+      "</text>" +
+      (label ? '<text class="ref" y="-22">' + label + "</text>" : "") +
+      "</g>"
+    );
+  });
+  $("drawing").innerHTML =
+    '<svg role="img" viewBox="-12 0 466 176"><title></title>' +
+    edges.join("") +
+    nodes.join("") +
+    "</svg>";
+  const ancestry = commits.map(
+    (parents, i) =>
+      "C" +
+      i +
+      " ← " +
+      (parents.map((p) => "C" + p).join(", ") || t("根提交", "root")),
+  );
+  const branches = Object.entries(refs).map(([name, id]) => name + " → C" + id);
+  $("drawing").querySelector("title").textContent = [
+    ...ancestry,
+    ...branches,
+    "HEAD → " + (typeof head === "string" ? head : "C" + head),
+  ].join(". ");
+  $("after").disabled = !attempted;
+  $("before").setAttribute("aria-pressed", String(!after));
+  $("after").setAttribute("aria-pressed", String(after));
+}
+function progress() {
+  $("count").textContent = done.size + " / " + lessons.length;
+  $("meter").innerHTML = lessons
+    .map((_, n) => '<i class="' + (done.has(n) ? "full" : "") + '"></i>')
+    .join("");
+  nav.replaceChildren(
+    ...lessons.map((l, n) => {
+      const btn = document.createElement("button");
+      btn.innerHTML =
+        "<small>" +
+        String(n + 1).padStart(2, "0") +
+        "</small><span>" +
+        l.title +
+        "<em>" +
+        (en ? fixtures[n].title : l.en) +
+        "</em></span><b>" +
+        (done.has(n) ? "✓" : "›") +
+        "</b>";
+      btn.setAttribute("aria-current", n === index ? "step" : "false");
+      btn.onclick = () => openLesson(n);
+      return btn;
+    }),
+  );
+}
+function openLesson(n) {
+  index = n;
+  attempted = false;
+  if (location.protocol !== "file:") history.replaceState(null, "", linkFor(n));
+  $("share-result").textContent = "";
+  $("feedback").className = "";
+  const l = lessons[n];
+  $("tag").textContent =
+    "LAB " + String(n + 1).padStart(2, "0") + " / " + l.tag;
+  $("title").textContent = l.title;
+  $("scenario").textContent = l.scenario;
+  $("cmd").textContent = l.command;
+  $("options").innerHTML = l.options
+    .map(
+      (s, i) =>
+        '<label><input required type="radio" name="guess" value="' +
+        i +
+        '"><span>' +
+        s +
+        "</span></label>",
+    )
+    .join("");
+  $("feedback").textContent = "";
+  $("next").hidden = true;
+  $("submit").hidden = false;
+  progress();
+  draw(false);
+}
+document.querySelector(".exercise form").onsubmit = (e) => {
+  e.preventDefault();
+  const l = lessons[index];
+  const correct = Number(new FormData(e.target).get("guess")) === l.answer;
+  attempted = true;
+  if (correct) {
+    done.add(index);
+    try {
+      localStorage.setItem(key, JSON.stringify([...done]));
+    } catch {}
+    progress();
+  }
+  draw(true);
+  $("feedback").textContent =
+    (correct
+      ? t("預測正確。", "Correct. ")
+      : t("再看一次提交圖。", "Look at the graph again. ")) + l.why;
+  $("feedback").className = correct ? "correct" : "retry";
+  $("next").textContent = correct
+    ? index === lessons.length - 1
+      ? t("返回第一題 ↗", "Back to exercise 1 ↗")
+      : t("下一個練習 →", "Next exercise →")
+    : t("重新預測 ↺", "Try again ↺");
+  $("next").hidden = false;
+  $("submit").hidden = true;
+  document
+    .querySelectorAll("#options input")
+    .forEach((el) => (el.disabled = true));
+  $("next").onclick = () =>
+    openLesson(correct ? (index + 1) % lessons.length : index);
+};
+$("before").onclick = () => draw(false);
+$("after").onclick = () => draw(true);
+$("help").onclick = () => document.querySelector("dialog").showModal();
+if (location.protocol === "file:") $("share").hidden = true;
+const requested = Number(url.searchParams.get("lab")) - 1;
+openLesson(Number.isInteger(requested) && lessons[requested] ? requested : 0);
+</script>
+  </body>
+</html>

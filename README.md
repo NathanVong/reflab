@@ -2,6 +2,8 @@
 
 Predict where HEAD will land. Six short Git exercises in English and Traditional Chinese, with interactive before-and-after commit graphs.
 
+**[Download the offline workbook](https://github.com/NathanVong/project/raw/refs/heads/main/RefLab.html)** · 下載後用瀏覽器開啟，無須安裝。Open the downloaded HTML file in a browser to start.
+
 **Try the paired challenge.** Open “Fast-forward merge” and “Spot a divergence.” Both cards run `git merge --ff-only fix` on the same graph. Only the starting position of main changes. Can you explain why one merge succeeds and the other stops?
 
 ![RefLab's divergence exercise with a commit graph and three predictions](media/workbook.png)
@@ -30,7 +32,7 @@ Open `http://localhost:3000/?lang=en&lab=3` for the fast-forward challenge or `h
 
 Run `npm test` with Node.js 22+ and Git 2.28+. No package installation is required. Each test creates a temporary repository with the card’s commit graph, executes the displayed command, and compares the refs, HEAD and ordered parents with the browser model. The divergence case also checks Git’s refusal. The same suite runs in GitHub Actions.
 
-The browser uses a small model for the six curated scenarios. To contribute a card, edit the fixtures in `docs/src/model.js`, add its English text in `docs/src/english.js`, and run the Git checks. Review the question, options and diagram in both languages.
+The browser uses a small model for the six curated scenarios. To contribute a card, edit the fixtures in `docs/src/model.js`, add its English text in `docs/src/english.js`, and run the Git checks. Review the question, options and diagram in both languages. Regenerate the offline edition with `node scripts/offline.mjs`.
 
 ## Host on GitHub Pages
 

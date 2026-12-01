@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ef"><title>RefLab · Git 分支練習場</title><link rel="stylesheet" href="./style.css"></head>
+<body><header><div class="brand"><b aria-hidden="true">⑂</b> RefLab</div><span>GIT PRACTICE LAB</span><button id="language" lang="en">English</button><button id="help">圖例說明 ↗</button></header>
+<main><div class="intro"><div><div class="kicker"><i></i> INTERACTIVE WORKBOOK</div><h1>Git 分支練習場<span>.</span></h1><p>讀懂提交歷史，預測下一個 Git 指令會改變什麼。</p></div><div class="progress"><div><span id="progress-title">練習進度</span> <strong id="count"></strong></div><div id="meter"></div></div></div>
+<div class="workspace"><aside><h2>練習目錄</h2><nav aria-label="練習目錄"></nav></aside>
+<section class="exercise"><div class="section-title"><div class="lesson-tools"><span id="tag"></span><button id="share">分享此題</button></div><div id="share-result" role="status"></div><h2 id="title"></h2></div><p id="scenario"></p>
+<div class="command"><span>$</span> <code id="cmd"></code></div>
+<div class="graph"><div class="graphbar"><b><i></i> COMMIT GRAPH</b><div role="group" aria-label="圖表狀態"><button id="before">執行前</button><button id="after">執行後</button></div></div><div id="drawing"></div><div class="caption"><span>○ 提交</span><span>━ 父子關係</span><span class="headkey">● HEAD 所在位置</span></div></div>
+<form><fieldset><legend>執行後會發生什麼事？</legend><div id="options"></div></fieldset><button class="action" id="submit">驗證預測 →</button></form><div id="feedback" role="status"></div><button id="next" class="action" hidden></button></section></div></main>
+<dialog><h2>怎樣閱讀提交圖</h2><p>C0、C1 等是這個練習使用的提交代號。沿連線往左可以找到父提交；上下兩條線表示歷史分岔。</p><p>分支名稱標在它指向的提交旁。橘色節點顯示 HEAD 所在的提交。作答後可切換「執行前」和「執行後」比較。</p><form method="dialog"><button class="action">知道了</button></form></dialog>
+<script type="module" src="./src/app.js"></script></body></html>

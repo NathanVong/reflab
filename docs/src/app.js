@@ -3,32 +3,54 @@ import { fixtures, resolve } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const url = new URL(location.href);
-const en = url.searchParams.get("lang") === "en";
+let en = url.searchParams.get("lang") === "en";
 const t = (zh, eng) => (en ? eng : zh);
-const lessons = fixtures.map((l, i) =>
-  en ? { ...l, ...english[i], title: l.en } : l,
+let lessons;
+const chineseText = Object.fromEntries(
+  Object.keys(interfaceText).map((selector) => [
+    selector,
+    document.querySelector(selector).textContent,
+  ]),
 );
-if (en) {
-  document.documentElement.lang = "en";
-  document.title = "RefLab · Git branch lab";
-  for (const [selector, value] of Object.entries(interfaceText)) {
+function renderLanguage() {
+  lessons = fixtures.map((lesson, i) =>
+    en ? { ...lesson, ...english[i], title: lesson.en } : lesson,
+  );
+  document.documentElement.lang = en ? "en" : "zh-Hant";
+  document.title = t("RefLab · Git 分支練習場", "RefLab · Git branch lab");
+  for (const [selector, value] of Object.entries(
+    en ? interfaceText : chineseText,
+  )) {
     document.querySelector(selector).textContent = value;
   }
-  document.querySelector("nav").setAttribute("aria-label", "Exercises");
+  document
+    .querySelector("nav")
+    .setAttribute("aria-label", t("練習目錄", "Exercises"));
   document
     .querySelector("[role=group]")
-    .setAttribute("aria-label", "Graph state");
-  $("language").lang = "zh-Hant";
+    .setAttribute("aria-label", t("圖表狀態", "Graph state"));
+  $("language").lang = en ? "zh-Hant" : "en";
 }
 function linkFor(n) {
   const link = new URL(location.href);
+  link.searchParams.set("lang", en ? "en" : "zh-Hant");
   link.searchParams.set("lab", String(n + 1));
   return link;
 }
 $("language").onclick = () => {
-  const target = linkFor(index);
-  target.searchParams.set("lang", en ? "zh-Hant" : "en");
-  location.assign(target);
+  const pick = document.querySelector("#options input:checked")?.value;
+  const answered = attempted;
+  const after = $("after").getAttribute("aria-pressed") === "true";
+  en = !en;
+  renderLanguage();
+  openLesson(index);
+  if (pick !== undefined) {
+    document.querySelectorAll("#options input")[Number(pick)].checked = true;
+    if (answered) {
+      showAnswer(Number(pick) === lessons[index].answer);
+      draw(after);
+    }
+  }
 };
 $("share").onclick = async () => {
   const link = linkFor(index).href;
@@ -49,7 +71,7 @@ let done = new Set();
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (Array.isArray(saved))
-    done = new Set(saved.filter((n) => Number.isInteger(n) && lessons[n]));
+    done = new Set(saved.filter((n) => Number.isInteger(n) && fixtures[n]));
 } catch {
   /* Practice also works without browser storage. */
 }
@@ -190,7 +212,6 @@ document.querySelector(".exercise form").onsubmit = (e) => {
   e.preventDefault();
   const l = lessons[index];
   const correct = Number(new FormData(e.target).get("guess")) === l.answer;
-  attempted = true;
   if (correct) {
     done.add(index);
     try {
@@ -198,6 +219,11 @@ document.querySelector(".exercise form").onsubmit = (e) => {
     } catch {}
     progress();
   }
+  showAnswer(correct);
+};
+function showAnswer(correct) {
+  const l = lessons[index];
+  attempted = true;
   draw(true);
   $("feedback").textContent =
     (correct
@@ -216,10 +242,11 @@ document.querySelector(".exercise form").onsubmit = (e) => {
     .forEach((el) => (el.disabled = true));
   $("next").onclick = () =>
     openLesson(correct ? (index + 1) % lessons.length : index);
-};
+}
 $("before").onclick = () => draw(false);
 $("after").onclick = () => draw(true);
 $("help").onclick = () => document.querySelector("dialog").showModal();
 if (location.protocol === "file:") $("share").hidden = true;
+renderLanguage();
 const requested = Number(url.searchParams.get("lab")) - 1;
 openLesson(Number.isInteger(requested) && lessons[requested] ? requested : 0);

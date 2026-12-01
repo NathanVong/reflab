@@ -63,7 +63,7 @@ export const english = [
 
 export const interfaceText = {
   "#help": "Graph guide ↗",
-  h1: "Git branch lab.",
+  "#workbook-title": "Git branch lab",
   ".intro p": "Read the history. Predict what one Git command will change.",
   "#progress-title": "Your progress",
   "aside h2": "Exercises",

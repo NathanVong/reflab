@@ -1,43 +1,77 @@
-# RefLab · Git 分支練習場
+# RefLab
 
-Predict where HEAD will land. Six short Git exercises in English and Traditional Chinese, with interactive before-and-after commit graphs.
+[English](#english) · [繁體中文](#繁體中文)
 
-**[Download the offline workbook](https://github.com/NathanVong/project/raw/refs/heads/main/RefLab.html)** · 下載後用瀏覽器開啟，無須安裝。Open the downloaded HTML file in a browser to start.
+## English
 
-**Try the paired challenge.** Open “Fast-forward merge” and “Spot a divergence.” Both cards run `git merge --ff-only fix` on the same graph. Only the starting position of main changes. Can you explain why one merge succeeds and the other stops?
+Where will HEAD point after the next Git command? Make a prediction, run the exercise and compare the two commit graphs. RefLab has six exercises in English and Traditional Chinese. Each one takes a single command.
 
-![RefLab's divergence exercise with a commit graph and three predictions](media/workbook.png)
+### Try the workbook
 
-## Run locally
+[Open the offline workbook file](./RefLab.html), select **Download raw file**, then open the downloaded HTML in your browser. To start in English, choose **English** in the header. Your progress is stored in the current browser when local storage is available.
 
-From the repository root, with Python 3 installed:
+For a paired challenge, try exercises **3 and 4** back to back. Both use the same history and run `git merge --ff-only fix`. Only the starting position of `main` changes. Can you predict which merge Git will refuse?
+
+![Exercise 4 with a diverged commit graph and three possible outcomes](media/workbook.png)
+
+| Exercise | Command | Question |
+| --- | --- | --- |
+| 1 | `git branch search` | Does creating a branch move HEAD? |
+| 2 | `git switch docs` | Which pointer changes when you switch branches? |
+| 3–4 | `git merge --ff-only fix` | When can Git fast-forward? |
+| 5 | `git merge --no-ff feature` | Which commits become the merge commit’s parents? |
+| 6 | `git switch --detach HEAD~1` | Where does main stay when HEAD detaches? |
+
+### Run locally or teach from a hosted copy
+
+From the repository root, start the static site with Python 3:
 
 ```sh
 python3 -m http.server 3000 --directory docs
 ```
 
-Open `http://localhost:3000/?lang=en&lab=3` for the fast-forward challenge or `http://localhost:3000/?lang=zh-Hant&lab=4` for its companion in Traditional Chinese. Choose a prediction, compare **Before** and **After**, then use **Share exercise** to copy the current card’s URL. Share links from a hosted instance for use on other devices. Progress is saved in the current browser.
+Open `http://localhost:3000/?lang=en&lab=3`. Submit a prediction, then toggle **Before** and **After**. In a hosted copy, **Share exercise** copies a link to that exercise in the selected language. A localhost link works on the device running the server.
 
-## What you can practise
+For GitHub Pages, choose **Settings → Pages → Deploy from a branch**, select **main** and **/docs**, and save. GitHub displays the published address on the same settings page.
 
-| Card | Command | What to watch |
-| --- | --- | --- |
-| 1 | `git branch search` | Creating a name at an existing commit |
-| 2 | `git switch docs` | Switching the symbolic target of HEAD |
-| 3–4 | `git merge --ff-only fix` | Fast-forward and divergence with one changed ref |
-| 5 | `git merge --no-ff feature` | Parent order in a merge commit |
-| 6 | `git switch --detach HEAD~1` | Detached HEAD and the branch left behind |
+### Verify or contribute a lesson
 
-## How the exercises are verified
+Run `npm test` with Node.js 22+ and Git 2.28+. Each test creates a temporary repository, executes the command on its card, and compares HEAD, branch tips and commit parents with the browser model. The divergence test also checks that Git rejects the merge.
 
-Run `npm test` with Node.js 22+ and Git 2.28+. No package installation is required. Each test creates a temporary repository with the card’s commit graph, executes the displayed command, and compares the refs, HEAD and ordered parents with the browser model. The divergence case also checks Git’s refusal. The same suite runs in GitHub Actions.
-
-The browser uses a small model for the six curated scenarios. To contribute a card, edit the fixtures in `docs/src/model.js`, add its English text in `docs/src/english.js`, and run the Git checks. Review the question, options and diagram in both languages. Regenerate the offline edition with `node scripts/offline.mjs`.
-
-## Host on GitHub Pages
-
-In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, **main**, and **/docs**, then save. The static files use relative paths so the exercises work under a repository subdirectory.
+Edit [the lesson fixtures](docs/src/model.js) and [their English text](docs/src/english.js) together. Check the question, options and diagram in both languages, then rebuild the downloadable workbook with `node scripts/offline.mjs`. GitHub Actions checks the tests and that the offline file is up to date.
 
 ## 繁體中文
 
-先讀提交圖，預測指令會移動哪個分支，再切換執行前後的圖驗證。第 3、4 題使用相同的歷史圖和指令，只改變 main 的起點，適合配對教學。首頁可切換語言，每題有獨立連結。依上方指令即可在本機試玩。
+執行下一條 Git 指令後，HEAD 會指向哪裡？先讀提交圖、選出你的預測，再比對執行前後的變化。RefLab 有六道練習，每題只用一條指令，隨時可以切換繁體中文和英文。
+
+### 開始試玩
+
+[開啟離線練習檔](./RefLab.html)，按 **Download raw file** 下載，再用瀏覽器開啟 HTML。頁首可以切換語言；瀏覽器允許本機儲存時，會記住你已答對的題目。
+
+推薦連續試玩**第 3、4 題**。兩題使用相同的提交歷史，也都執行 `git merge --ff-only fix`，唯一改變的是 `main` 的起點。你能預測 Git 會拒絕哪一次合併嗎？
+
+| 練習 | 指令 | 觀察重點 |
+| --- | --- | --- |
+| 1 | `git branch search` | 建立分支時，HEAD 會跟著移動嗎？ |
+| 2 | `git switch docs` | 切換分支時，哪個指標會改變？ |
+| 3–4 | `git merge --ff-only fix` | 在什麼條件下可以快轉合併？ |
+| 5 | `git merge --no-ff feature` | 新的合併提交有哪些父提交？ |
+| 6 | `git switch --detach HEAD~1` | HEAD 分離後，main 留在哪裡？ |
+
+### 在本機執行，或分享給學生
+
+在儲存庫根目錄，用 Python 3 啟動網站：
+
+```sh
+python3 -m http.server 3000 --directory docs
+```
+
+開啟 `http://localhost:3000/?lang=zh-Hant&lab=3`，提交預測後即可切換「執行前」與「執行後」。在公開網站按「分享此題」，會複製包含題號與語言的連結，適合放進教材。本機網址只適用於啟動伺服器的裝置。
+
+要透過 GitHub Pages 發布，請在 **Settings → Pages → Deploy from a branch** 選擇 **main** 與 **/docs** 並儲存。發布完成後，同一頁會顯示網站網址。
+
+### 驗證或新增題目
+
+使用 Node.js 22 以上及 Git 2.28 以上執行 `npm test`。每個測試都會建立臨時儲存庫、執行題目顯示的 Git 指令，再比對 HEAD、分支位置與父提交。分岔題也會檢查 Git 是否拒絕合併。
+
+新增題目時，請一併更新[題目資料](docs/src/model.js)及[英文內容](docs/src/english.js)，試玩兩種語言的題目、選項與圖解，再執行 `node scripts/offline.mjs` 產生離線版。GitHub Actions 會執行測試，並檢查離線檔是否為最新版本。

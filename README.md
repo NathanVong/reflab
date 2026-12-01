@@ -1,6 +1,8 @@
 # RefLab
 
-[English](#english) · [繁體中文](#繁體中文)
+[Play in English](https://nathanvong.github.io/project/?lang=en&lab=1) · [繁體中文試玩](https://nathanvong.github.io/project/?lang=zh-Hant&lab=1)
+
+[English guide](#english) · [繁體中文說明](#繁體中文)
 
 ## English
 
@@ -32,7 +34,7 @@ python3 -m http.server 3000 --directory docs
 
 Open `http://localhost:3000/?lang=en&lab=3`. Submit a prediction, then toggle **Before** and **After**. In a hosted copy, **Share exercise** copies a link to that exercise in the selected language. A localhost link works on the device running the server.
 
-For GitHub Pages, choose **Settings → Pages → Deploy from a branch**, select **main** and **/docs**, and save. GitHub displays the published address on the same settings page.
+The hosted release is served from the root of the `gh-pages` branch. To publish future edits directly from `docs/`, choose **Settings → Pages → Deploy from a branch**, select **main** and **/docs**, and save. GitHub displays the published address on the same settings page.
 
 ### Verify or contribute a lesson
 
@@ -68,7 +70,7 @@ python3 -m http.server 3000 --directory docs
 
 開啟 `http://localhost:3000/?lang=zh-Hant&lab=3`，提交預測後即可切換「執行前」與「執行後」。在公開網站按「分享此題」，會複製包含題號與語言的連結，適合放進教材。本機網址只適用於啟動伺服器的裝置。
 
-要透過 GitHub Pages 發布，請在 **Settings → Pages → Deploy from a branch** 選擇 **main** 與 **/docs** 並儲存。發布完成後，同一頁會顯示網站網址。
+目前的公開版本由 `gh-pages` 分支根目錄發布。如果希望之後直接從 `docs/` 部署，請在 **Settings → Pages → Deploy from a branch** 選擇 **main** 與 **/docs** 並儲存。發布完成後，同一頁會顯示網站網址。
 
 ### 驗證或新增題目
 

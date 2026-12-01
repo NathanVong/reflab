@@ -1,6 +1,6 @@
 # RefLab
 
-[Play in English](https://nathanvong.github.io/project/?lang=en&lab=1) · [繁體中文試玩](https://nathanvong.github.io/project/?lang=zh-Hant&lab=1)
+[Play in English](https://nathanvong.github.io/reflab/?lang=en&lab=1) · [繁體中文試玩](https://nathanvong.github.io/reflab/?lang=zh-Hant&lab=1)
 
 [English guide](#english) · [繁體中文說明](#繁體中文)
 
